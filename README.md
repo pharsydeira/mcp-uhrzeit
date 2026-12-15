@@ -101,3 +101,7 @@ Zum Ausprobieren ohne Client eignet sich der [MCP Inspector](https://github.com/
 ```bash
 npx @modelcontextprotocol/inspector .venv/bin/python server.py
 ```
+
+## Lizenz
+
+Dieses Projekt steht unter der [MIT-Lizenz](LICENSE).
