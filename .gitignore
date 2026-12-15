@@ -1,17 +1,17 @@
-# Virtuelle Umgebung
+# Virtual environment
 .venv/
 
-# Python-Zwischendateien
+# Python cache files
 __pycache__/
 *.py[cod]
 
-# Geheime Zugangsdaten
+# Secrets
 .env
 
-# Persönliche Claude-Code-Einstellungen
+# Personal Claude Code settings
 .claude/settings.local.json
 
-# Editor und Betriebssystem
+# Editor and operating system
 .vscode/
 .idea/
 Thumbs.db

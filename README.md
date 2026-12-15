@@ -1,29 +1,31 @@
+English | [Deutsch](README.de.md)
+
 # mcp-uhrzeit
 
-Ein kleiner [MCP](https://modelcontextprotocol.io)-Server, der KI-Assistenten wie Claude die **aktuelle Uhrzeit** in einer beliebigen Zeitzone liefert.
+A small [MCP](https://modelcontextprotocol.io) server that gives AI assistants like Claude the **current time** in any time zone ("Uhrzeit" is German for "time of day").
 
-Sprachmodelle kennen die aktuelle Uhrzeit nicht von sich aus. Mit diesem Server können sie sie zuverlässig abfragen, mit korrekter Sommer- und Winterzeit.
+Language models don't know the current time on their own. With this server they can look it up reliably, including daylight saving time.
 
-## Funktionsumfang
+## Features
 
-Der Server stellt ein Tool bereit:
+The server provides one tool:
 
-| Tool | Parameter | Beschreibung |
-|------|-----------|--------------|
-| `aktuelle_uhrzeit` | `zeitzone` (optional, Standard: `Europe/Berlin`) | Gibt Wochentag, Datum und Uhrzeit in der angegebenen [IANA-Zeitzone](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones) zurück. |
+| Tool | Parameter | Description |
+|------|-----------|-------------|
+| `aktuelle_uhrzeit` (current time) | `zeitzone` (time zone; optional, default: `Europe/Berlin`) | Returns weekday, date and time in the given [IANA time zone](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones). |
 
-Beispielausgabe:
+Example output (the server answers in German; this reads "Tuesday, 15 Dec 2026, 14:32:07"):
 
 ```
 Dienstag, 15.12.2026, 14:32:07 Uhr (CET, Europe/Berlin)
 ```
 
-Bei einer unbekannten Zeitzone (z. B. `Mars/Olympus`) gibt das Tool eine verständliche Fehlermeldung zurück, damit der Assistent den Aufruf korrigieren kann.
+For an unknown time zone (e.g. `Mars/Olympus`) the tool returns a clear error message (in German), so the assistant can correct the call.
 
-## Voraussetzungen
+## Requirements
 
-- Python 3.10 oder neuer
-- Ein MCP-fähiger Client, z. B. [Claude Code](https://claude.com/claude-code) oder Claude Desktop
+- Python 3.10 or newer
+- An MCP-capable client, e.g. [Claude Code](https://claude.com/claude-code) or Claude Desktop
 
 ## Installation
 
@@ -33,7 +35,7 @@ cd mcp-uhrzeit
 python -m venv .venv
 ```
 
-Virtuelle Umgebung aktivieren:
+Activate the virtual environment:
 
 ```bash
 # Windows (PowerShell)
@@ -43,65 +45,65 @@ Virtuelle Umgebung aktivieren:
 source .venv/bin/activate
 ```
 
-Abhängigkeiten installieren:
+Install the dependencies:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Das Paket `tzdata` liefert die Zeitzonendaten mit. Das ist vor allem unter Windows nötig, wo das System keine IANA-Zeitzonendatenbank mitbringt.
+The `tzdata` package ships the time zone data. This is needed especially on Windows, where the system has no IANA time zone database.
 
-## Einbinden in Claude Code
+## Adding it to Claude Code
 
-Im Projektordner ausführen und dabei den Pfad zum Python der virtuellen Umgebung angeben:
+Run this in the project folder, using the path to the virtual environment's Python:
 
 ```bash
 # Windows
-claude mcp add uhrzeit -- C:\pfad\zu\mcp-uhrzeit\.venv\Scripts\python.exe C:\pfad\zu\mcp-uhrzeit\server.py
+claude mcp add uhrzeit -- C:\path\to\mcp-uhrzeit\.venv\Scripts\python.exe C:\path\to\mcp-uhrzeit\server.py
 
 # macOS / Linux
-claude mcp add uhrzeit -- /pfad/zu/mcp-uhrzeit/.venv/bin/python /pfad/zu/mcp-uhrzeit/server.py
+claude mcp add uhrzeit -- /path/to/mcp-uhrzeit/.venv/bin/python /path/to/mcp-uhrzeit/server.py
 ```
 
-Mit `claude mcp list` kannst du prüfen, ob der Server verbunden ist.
+Run `claude mcp list` to check that the server is connected.
 
-## Einbinden in Claude Desktop
+## Adding it to Claude Desktop
 
-In der Datei `claude_desktop_config.json` (unter *Einstellungen → Entwickler → Konfiguration bearbeiten*) ergänzen:
+Add the following to `claude_desktop_config.json` (under *Settings → Developer → Edit Config*):
 
 ```json
 {
   "mcpServers": {
     "uhrzeit": {
-      "command": "C:\\pfad\\zu\\mcp-uhrzeit\\.venv\\Scripts\\python.exe",
-      "args": ["C:\\pfad\\zu\\mcp-uhrzeit\\server.py"]
+      "command": "C:\\path\\to\\mcp-uhrzeit\\.venv\\Scripts\\python.exe",
+      "args": ["C:\\path\\to\\mcp-uhrzeit\\server.py"]
     }
   }
 }
 ```
 
-Unter macOS/Linux entsprechend `.venv/bin/python` verwenden. Danach Claude Desktop neu starten.
+On macOS/Linux, use `.venv/bin/python` instead. Then restart Claude Desktop.
 
-## Benutzung
+## Usage
 
-Frag den Assistenten einfach in natürlicher Sprache, zum Beispiel:
+Just ask the assistant in natural language, for example:
 
-- „Wie spät ist es gerade?“
-- „Wie viel Uhr ist es jetzt in Tokio?“
-- „Welcher Wochentag ist heute in New York?“
+- "What time is it?"
+- "What time is it in Tokyo right now?"
+- "What day of the week is it in New York?"
 
-Der Assistent wählt die passende Zeitzone selbst (Tokio → `Asia/Tokyo`) und ruft das Tool auf.
+The assistant picks the right time zone itself (Tokyo → `Asia/Tokyo`) and calls the tool.
 
-## Hinweise für Entwickler
+## Notes for developers
 
-Der Server kommuniziert über **stdio**, das Protokoll läuft also über die Standardausgabe. Deshalb darf im Servercode kein `print()` verwendet werden, weil das die Kommunikation stören würde. Zum Debuggen in `stderr` schreiben oder das `logging`-Modul verwenden.
+The server communicates over **stdio**, so the protocol runs over standard output. Don't use `print()` in the server code, as it would break the communication. For debugging, write to `stderr` or use the `logging` module.
 
-Zum Ausprobieren ohne Client eignet sich der [MCP Inspector](https://github.com/modelcontextprotocol/inspector):
+To try it without a client, use the [MCP Inspector](https://github.com/modelcontextprotocol/inspector):
 
 ```bash
 npx @modelcontextprotocol/inspector .venv/bin/python server.py
 ```
 
-## Lizenz
+## License
 
-Dieses Projekt steht unter der [MIT-Lizenz](LICENSE).
+This project is licensed under the [MIT License](LICENSE).

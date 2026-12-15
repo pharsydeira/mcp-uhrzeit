@@ -1,4 +1,4 @@
-"""Ein einfacher MCP-Server, der die aktuelle Uhrzeit in einer Zeitzone liefert."""
+"""A simple MCP server that returns the current time in a given time zone."""
 
 from datetime import datetime
 from typing import Annotated
@@ -22,27 +22,27 @@ def aktuelle_uhrzeit(
         str,
         Field(
             description=(
-                "IANA-Zeitzone des gesuchten Ortes, z. B. 'Asia/Tokyo' oder "
-                "'America/New_York'. Hat eine Stadt keine eigene Zeitzone, die "
-                "zuständige angeben (München -> 'Europe/Berlin'). "
-                "Ohne Ortsangabe weglassen."
+                "IANA time zone of the requested place, e.g. 'Asia/Tokyo' or "
+                "'America/New_York'. If a city has no time zone of its own, pass the "
+                "one that applies to it (Munich -> 'Europe/Berlin'). "
+                "Omit if no place is given."
             )
         ),
     ] = "Europe/Berlin",
 ) -> str:
-    """Gibt das aktuelle Datum und die Uhrzeit in einer Zeitzone zurück (Standard: Deutschland)."""
+    """Returns the current date and time in a time zone (default: Germany)."""
     try:
-        # ZoneInfo berücksichtigt Sommer- und Winterzeit automatisch.
+        # ZoneInfo handles daylight saving time automatically.
         zone = ZoneInfo(zeitzone)
     except (ZoneInfoNotFoundError, ValueError, OSError):
-        # Die Meldung geht an Claude, das den Aufruf damit korrigieren kann.
+        # The message goes to Claude, which can use it to correct the call.
         raise ToolError(
             f"Unbekannte Zeitzone: {zeitzone!r}. "
             "Erwartet wird ein IANA-Name wie 'Europe/Berlin' oder 'Asia/Tokyo'."
         ) from None
 
     jetzt = datetime.now(zone)
-    # %Z ergibt das Kürzel der Zeitzone, z. B. CET (Winter) oder CEST (Sommer).
+    # %Z yields the time zone abbreviation, e.g. CET (winter) or CEST (summer).
     return (
         f"{WOCHENTAGE[jetzt.weekday()]}, {jetzt:%d.%m.%Y, %H:%M:%S} Uhr "
         f"({jetzt:%Z}, {zeitzone})"
@@ -50,6 +50,6 @@ def aktuelle_uhrzeit(
 
 
 if __name__ == "__main__":
-    # Wichtig: Bei stdio läuft das Protokoll über die Standardausgabe,
-    # deshalb hier im Server kein print() verwenden.
+    # Important: with stdio the protocol runs over standard output,
+    # so do not use print() in this server.
     mcp.run()
