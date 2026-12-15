@@ -9,8 +9,8 @@ from mcp.server.mcpserver.exceptions import ToolError
 from pydantic import Field
 
 WOCHENTAGE = [
-    "Montag", "Dienstag", "Mittwoch", "Donnerstag",
-    "Freitag", "Samstag", "Sonntag",
+    "Monday", "Tuesday", "Wednesday", "Thursday",
+    "Friday", "Saturday", "Sunday",
 ]
 
 mcp = MCPServer("uhrzeit")
@@ -37,14 +37,14 @@ def aktuelle_uhrzeit(
     except (ZoneInfoNotFoundError, ValueError, OSError):
         # The message goes to Claude, which can use it to correct the call.
         raise ToolError(
-            f"Unbekannte Zeitzone: {zeitzone!r}. "
-            "Erwartet wird ein IANA-Name wie 'Europe/Berlin' oder 'Asia/Tokyo'."
+            f"Unknown time zone: {zeitzone!r}. "
+            "Expected an IANA name like 'Europe/Berlin' or 'Asia/Tokyo'."
         ) from None
 
     jetzt = datetime.now(zone)
     # %Z yields the time zone abbreviation, e.g. CET (winter) or CEST (summer).
     return (
-        f"{WOCHENTAGE[jetzt.weekday()]}, {jetzt:%d.%m.%Y, %H:%M:%S} Uhr "
+        f"{WOCHENTAGE[jetzt.weekday()]}, {jetzt:%Y-%m-%d, %H:%M:%S} "
         f"({jetzt:%Z}, {zeitzone})"
     )
 

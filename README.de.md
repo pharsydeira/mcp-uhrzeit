@@ -17,7 +17,7 @@ Der Server stellt ein Tool bereit:
 Beispielausgabe:
 
 ```
-Dienstag, 15.12.2026, 14:32:07 Uhr (CET, Europe/Berlin)
+Tuesday, 2026-12-15, 14:32:07 (CET, Europe/Berlin)
 ```
 
 Bei einer unbekannten Zeitzone (z. B. `Mars/Olympus`) gibt das Tool eine verständliche Fehlermeldung zurück, damit der Assistent den Aufruf korrigieren kann.

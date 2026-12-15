@@ -14,13 +14,13 @@ The server provides one tool:
 |------|-----------|-------------|
 | `aktuelle_uhrzeit` (current time) | `zeitzone` (time zone; optional, default: `Europe/Berlin`) | Returns weekday, date and time in the given [IANA time zone](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones). |
 
-Example output (the server answers in German; this reads "Tuesday, 15 Dec 2026, 14:32:07"):
+Example output:
 
 ```
-Dienstag, 15.12.2026, 14:32:07 Uhr (CET, Europe/Berlin)
+Tuesday, 2026-12-15, 14:32:07 (CET, Europe/Berlin)
 ```
 
-For an unknown time zone (e.g. `Mars/Olympus`) the tool returns a clear error message (in German), so the assistant can correct the call.
+For an unknown time zone (e.g. `Mars/Olympus`) the tool returns a clear error message, so the assistant can correct the call.
 
 ## Requirements
 
